@@ -39,6 +39,8 @@ jobs:
           fi
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
           printf '\nrepositories { maven { url "https://maven.terraformersmc.com/releases/" } }\n' >> "$PROJECT_DIR/build.gradle"
+          JAVA_FILE="$PROJECT_DIR/src/main/java/com/yavuz/fireworkswap/FireWorkSwapClient.java"
+          sed -i 's/KeyBinding.Category.MISC/KeyBinding.MISC_CATEGORY/g; s/getSelectedSlot()/selectedSlot/g' "$JAVA_FILE"
 
       - name: Build mod
         run: ../../gradle-8.11.1/bin/gradle --no-daemon build
