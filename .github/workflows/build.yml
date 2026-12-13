@@ -40,7 +40,7 @@ jobs:
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
       - name: Build mod
-        run: ../gradle-8.10.2/bin/gradle --no-daemon build
+        run: ../../gradle-8.10.2/bin/gradle --no-daemon build
         working-directory: ${{ env.PROJECT_DIR }}
 
       - name: Upload mod JAR
