@@ -38,6 +38,7 @@ jobs:
             exit 1
           fi
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+          printf '\nrepositories { maven { url "https://maven.terraformersmc.com/releases/" } }\n' >> "$PROJECT_DIR/build.gradle"
 
       - name: Build mod
         run: ../../gradle-8.11.1/bin/gradle --no-daemon build
